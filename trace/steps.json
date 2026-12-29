@@ -1,0 +1,96 @@
+{
+  "problem": "PC-91309",
+  "scope": "Selected technical tool excerpts from the main Codex session, with input and result fragments. The initial interval test for location was superseded by the shorter row comparison. In exploratory calls f(x) gives the kernel and its first two derivatives, and g is gap_certificate. Numerical transform checks are diagnostics. The five submitted Python certificates use integer and rational arithmetic. The later estimates from iterate.py are exploratory and superseded by order_check.py. The last event runs all five programs.",
+  "events": [
+    {
+      "start_utc": "2026-12-29T14:59:14.344Z",
+      "input_excerpt": "location_check.py",
+      "returned_utc": "2026-12-29T14:59:14.733Z",
+      "output_excerpt": "local cells 263\ngap cells 18"
+    },
+    {
+      "start_utc": "2026-12-29T15:00:29.231Z",
+      "input_excerpt": "python3.11 -IB gap_certificate.py |tail -2",
+      "returned_utc": "2026-12-29T15:00:29.901Z",
+      "output_excerpt": "13 270 196 243 271 292 308 321 332 10139"
+    },
+    {
+      "start_utc": "2026-12-29T15:07:54.708Z",
+      "input_excerpt": "for x in [.272,.29,.30,.31,.32,.33,.34,.35,.36,.37,.38,.39,1,1e6]: print(x,*f(x))",
+      "returned_utc": "2026-12-29T15:07:58.728Z",
+      "output_excerpt": "0.272 0.005885726627851439 -0.4322451511643721 6.095719676529684\n0.29 -0.0009893845826777622 -0.335901366813321 4.678415898649515\n0.3 -0.004125336471066952 -0.29233250941312844 4.052024815799342\n0.31 -0.006855321921949316 -0.254555123139508 3.5174569721274604"
+    },
+    {
+      "start_utc": "2026-12-29T15:11:12.391Z",
+      "input_excerpt": "for i in [295,300,305,310,315,320,325,330,335,340,345,350]:\\n b=g.offsets(i);print(i,b,*(round(g.f(i+s)/g.S,4)for s in b))",
+      "returned_utc": "2026-12-29T15:11:12.600Z",
+      "output_excerpt": "300 [0, 230, 279, 308, 329, 345, 358, 369] -0.2923 -0.0008 0.0077 0.0109 0.0125 0.0135 0.0142 0.0146"
+    },
+    {
+      "start_utc": "2026-12-29T15:11:26.848Z",
+      "input_excerpt": "for start in [299,300]:\\n b=g.offsets(start);print(start,b)\\n for h in [8,12,16,24,32,64,100]:print(h,sum(min(g.f(start+b[min(j,7)]),g.f(346*(1+j))) for j in range(1,h+1))/g.S)",
+      "returned_utc": "2026-12-29T15:11:26.949Z",
+      "output_excerpt": "299 [0, 229, 277, 307, 327, 343, 357, 367]\n8 0.03337443840783308\n12 0.03826134024546938\n16 0.04081444316453106\n24 0.0433739852822352"
+    },
+    {
+      "start_utc": "2026-12-29T15:11:38.003Z",
+      "input_excerpt": "print(g.f(528)/g.S,g.upper(300)/g.S,g.upper(2)/g.S)",
+      "returned_utc": "2026-12-29T15:11:38.085Z",
+      "output_excerpt": "-0.001243406334472688 -0.29233250941312844 -0.5522132641145947"
+    },
+    {
+      "start_utc": "2026-12-29T15:12:12.513Z",
+      "input_excerpt": "for n in (0,2,230,300):print(n,float(weight(n)[0]),g.upper(n)/g.S)",
+      "returned_utc": "2026-12-29T15:12:12.779Z",
+      "output_excerpt": "0 0.009232919174039872 1e-18\n2 0.009670307380862673 -0.5522132641145947\n230 0.023442049445123327 -0.7910962249902372\n300 0.022868697060417727 -0.29233250941312844"
+    },
+    {
+      "start_utc": "2026-12-29T15:18:36.798Z",
+      "input_excerpt": "for s in [.15,.5,1,3]:\n x=s**(2/3)\n analytic=-1.5*s**(1/3)*airy(x)[1]-.75*s*quad(lambda u:airy(u)[0],x,40)[0]\n direct=2*quad(lambda y:f(y)[0],0,float('inf'),weight='cos',wvar=2*pi*s,epsabs=2e-11)[0]\n print('spectrum',s,round(analytic,9),round(direct,9))\nfor y in [0,.25,.5,.75,1,1.5]:\n a=cos(pi*y)**2/(y*y-.25) if y!=.5 else 0\n b=-2*pi*quad(lambda s:sin(pi*s)*cos(2*pi*s*y),0,1)[0]\n print('gap test',y,round(a,9),round(b,9))",
+      "returned_utc": "2026-12-29T15:18:37.561Z",
+      "output_excerpt": "spectrum 0.15 0.169158498 0.169158498\nspectrum 0.5 0.189137321 0.189137321\nspectrum 1 0.165959168 0.165959168\nspectrum 3 0.062362721 0.062362721\ngap test 0 -4.0 -4.0\ngap test 0.25 -2.666666667 -2.666666667\ngap test 0.5 0 0.0\ngap test 0.75 1.6 1.6\ngap test 1 1.333333333 1.333333333\ngap test 1.5 0.0 0.0"
+    },
+    {
+      "start_utc": "2026-12-29T15:18:40.182Z",
+      "input_excerpt": "python3.11 -IB gap_certificate.py",
+      "returned_utc": "2026-12-29T15:18:40.792Z",
+      "output_excerpt": "rank, cap and seven offsets in thousandths, force lower bound in millionths\n1 393 323 373 400 419 432 443 451 150\n2 346 275 325 354 374 390 402 412 1508\n3 323 252 302 331 352 368 380 391 2897\n4 309 239 288 317 338 354 367 378 4246\n5 299 229 277 307 327 343 357 367 4023\n6 292 221 269 298 319 335 348 359 3884\n7 287 216 263 292 313 329 342 354 7791\n8 282 210 258 286 307 323 336 348 3241\n9 279 207 254 283 304 320 333 344 8227\n10 276 203 250 279 299 316 329 340 5907\n11 274 201 248 276 297 313 326 337 11040\n12 272 198 245 274 294 310 323 335 11447\n13 270 196 243 271 292 308 321 332 10139"
+    },
+    {
+      "start_utc": "2026-12-29T15:18:42.776Z",
+      "input_excerpt": "python3.11 -IB edge_check.py",
+      "returned_utc": "2026-12-29T15:18:42.984Z",
+      "output_excerpt": "first, integral, loss, upper bound in millionths (outward)\n502991 222696 7925 288219\nrow excess lower bound in millionths 43373"
+    },
+    {
+      "start_utc": "2026-12-29T15:18:49.563Z",
+      "input_excerpt": "\"PC-91309\"",
+      "returned_utc": "2026-12-29T15:18:50.160Z",
+      "output_excerpt": "[[12035,\"[Newly posed problem] Does minimum synchrotron power select a universal largest spacing inside the bunch?\"]]"
+    },
+    {
+      "start_utc": "2026-12-29T16:34:46.117Z",
+      "input_excerpt": "from gap_certificate import *\nfor i in [125,160,180,200,215,230,250,265,280,300,310,320,330,340,350,360,370,380,390,400,480,520,550,580,600,620,660,700,750,780,800,860,900,1000,1200,1600,2000,3000,4000,8000]:\n f,F,g,G=kernel(i*m,i*m)\n print(i,round(f/S,6),round(g/S,5))",
+      "returned_utc": "2026-12-29T16:34:46.185Z",
+      "output_excerpt": "125 -3.991059 60.87172\n160 -2.309414 36.37887\n180 -1.687925 26.27328\n200 -1.24013 18.91254\n215 -0.988507 14.8126\n230 -0.791096 11.64523\n250 -0.591304 8.51233\n265 -0.477231 6.77054\n280 -0.386265 5.41421"
+    },
+    {
+      "start_utc": "2026-12-29T16:39:01.937Z",
+      "input_excerpt": "def ratio(p,d):\n x=np.arange(.534,12,.003)\n dis=np.cumsum([d]+q[:p-1][::-1])\n return np.min(sum(vf(x+y)[1]for y in dis)/vf(x)[1])\n",
+      "returned_utc": "2026-12-29T16:39:02.665Z",
+      "output_excerpt": "2 0.27 1.2 0.22734 0.27787\n3 0.27 1.56 0.2351 0.27617 0.29062\n4 0.27 1.85 0.2395 0.27436 0.28558 0.30284\n5 0.27 2.08 0.24235 0.27314 0.28176 0.29469 0.31515"
+    },
+    {
+      "start_utc": "2026-12-29T16:41:42.623Z",
+      "input_excerpt": "python3.11 -IB order_check.py",
+      "returned_utc": "2026-12-29T16:41:43.570Z",
+      "output_excerpt": "2 advantage 55803 offset 22118 gaps 27953\n3 advantage 46267 offset 23092 gaps 27780 29201\n4 advantage 35836 offset 23575 gaps 27596 28702 30420"
+    },
+    {
+      "start_utc": "2026-12-29T16:48:43.688Z",
+      "input_excerpt": "python3.11 -IB gap_certificate.py && python3.11 -IB edge_check.py && python3.11 -IB interior_check.py && python3.11 -IB packing.py && python3.11 -IB order_check.py",
+      "returned_utc": "2026-12-29T16:48:46.496Z",
+      "output_excerpt": "rank, cap and seven offsets in thousandths, force lower bound in millionths\n1 393 323 373 400 419 432 443 451 150\n2 346 275 325 354 374 390 402 412 1508\n3 323 252 302 331 352 368 380 391 2897\n4 309 239 288 317 338 354 367 378 4246\n5 299 229 277 307 327 343 357 367 4023\n6 292 221 269 298 319 335 348 359 3884\n7 287 216 263 292 313 329 342 354 7791\n8 282 210 258 286 307 323 336 348 3241\n9 279 207 254 283 304 320 333 344 8227\n10 276 203 250 279 299 316 329 340 5907\n11 274 201 248 276 297 313 326 337 11040\n12 272 198 245 274 294 310 323 335 11447\n13 270 196 243 271 292 308 321 332 10139\nfirst, integral, loss, upper bound in millionths (outward)\n502991 222696 7925 288219\nrow excess lower bound in millionths 43373\ncap in thousandths, M, J, rank, surplus in millionths (down)\n265 100 1 113 125282\n260 100 1 213 106253\n255 100 1 313 85125\n250 100 1 413 60719\n245 100 1 513 33230\n240 200 1 713 136460\n235 200 1 913 109500\n230 200 1 1113 79599\n225 200 1 1313 46478\n220 50 2 1713 110899\n215 50 2 2113 75314\n210 50 2 2513 35773\n205 100 2 3313 133545\n200 100 2 4113 91621\n195 100 2 4913 45399\n190 200 2 6513 124711\n185 200 2 8113 77248\n180 200 2 9713 25346\n175 100 3 12413 21815\n170 200 3 17813 89120\n165 200 3 23213 32873\n160 200 4 36013 80317\npositions [0, 300, 538, 741, 918, 1074, 1211, 1330]\nupper bounds in millionths and new gap in thousandths 126082 69534 195615 329\npositions [0, 300, 542, 750, 933, 1095, 1239, 1366]\nupper bounds in millionths and new gap in thousandths 115197 65358 180554 334\npositions [0, 334, 589, 805, 994, 1161, 1309, 1439]\nupper bounds in millionths and new gap in thousandths 115197 63617 178813 335\n2 advantage 55803 offset 22118 gaps 27953\n3 advantage 46267 offset 23092 gaps 27780 29201\n4 advantage 35836 offset 23575 gaps 27596 28702 30420\n5 advantage 29195 offset 24016 gaps 27481 28338 29634 31707\n6 advantage 24517 offset 24196 gaps 27402 28103 29096 30614 33125\n7 advantage 21752 offset 24404 gaps 27355 27961 28779 29944 31743 34860\n8 advantage 19845 offset 24541 gaps 27323 27870 28583 29551 30938 33118 37166\n9 excluded 3 6 34600\n10 excluded 2 6 32300\n11 excluded 2 5 29900\n12 excluded 2 3 28200"
+    }
+  ]
+}
